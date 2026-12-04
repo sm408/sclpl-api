@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="description" content="sclpl — programmable API workflows, written as files and run locally.">
+  <title>sclpl — API workflows, without the glue code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a class="brand" href="#top" aria-label="sclpl home"><span class="brand-mark">s/</span><span>sclpl<span class="brand-dot">.</span></span></a>
+      <div class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#how">How it works</a>
+        <a href="#examples">Examples</a>
+        <a href="https://github.com/sm408/sclpl-api/tree/main/docs">Docs</a>
+      </div>
+      <a class="nav-cta" href="https://github.com/sm408/sclpl-api">View on GitHub <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> LOCAL-FIRST WORKFLOW ENGINE <span class="eyebrow-line"></span> PYTHON</div>
+        <h1>APIs are easy.<br><span class="muted">The workflow</span><br><em>is the work.</em></h1>
+        <p class="hero-sub">Turn API calls, data checks, transformations, joins and exports into one readable workflow. Run it locally. Keep control of every file.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#install">Get started <span>↗</span></a>
+          <a class="button button-quiet" href="https://github.com/sm408/sclpl-api/blob/main/README.md">Read the README <span>↗</span></a>
+        </div>
+        <div class="hero-foot"><span class="tiny-label">NO SERVER</span><span class="foot-divider"></span><span class="tiny-label">NO ACCOUNTS</span><span class="foot-divider"></span><span class="tiny-label">YOUR DATA STAYS YOURS</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Example SCLPLL workflow and execution graph">
+        <div class="visual-top"><div class="window-dots"><i></i><i></i><i></i></div><span>orders.sclpll</span><span class="live-tag"><b></b> workflow</span></div>
+        <div class="code-window">
+          <div class="code-line"><span class="ln">01</span><span class="directive">@workflow</span> orders <span class="string">"Daily order report"</span></div>
+          <div class="code-line"><span class="ln">02</span></div>
+          <div class="code-line"><span class="ln">03</span><span class="directive">@var</span> base = <span class="string">"https://api.example.com"</span></div>
+          <div class="code-line"><span class="ln">04</span><span class="directive">@output</span> report<span class="operator">:</span><span class="type">csv</span></div>
+          <div class="code-line"><span class="ln">05</span></div>
+          <div class="code-line"><span class="ln">06</span><span class="directive">@step</span> fetch</div>
+          <div class="code-line indent"><span class="keyword">get</span> {{base}}/orders</div>
+          <div class="code-line indent"><span class="keyword">paginate</span> cursor <span class="param">max_pages</span>=<span class="number">40</span></div>
+          <div class="code-line"><span class="ln">09</span><span class="directive">@step</span> checked</div>
+          <div class="code-line indent"><span class="keyword">assert_rowcount</span> <span class="ref">@fetch.body.data</span> <span class="param">min</span>=<span class="number">1</span></div>
+          <div class="code-line"><span class="ln">11</span><span class="directive">@step</span> write <span class="operator">-&gt;</span> report</div>
+          <div class="code-line indent"><span class="keyword">save_csv</span> <span class="ref">@fetch.body</span></div>
+        </div>
+        <div class="run-panel">
+          <div class="run-head"><span>EXECUTION GRAPH</span><span class="run-status"><b></b> READY</span></div>
+          <div class="graph">
+            <div class="node"><span class="node-icon">↗</span><span><b>fetch</b><small>HTTP · paginated</small></span><i>✓</i></div>
+            <div class="connector"><span></span></div>
+            <div class="node"><span class="node-icon check-icon">✓</span><span><b>checked</b><small>assertion · passed</small></span><i>✓</i></div>
+            <div class="connector"><span></span></div>
+            <div class="node"><span class="node-icon file-icon">↓</span><span><b>write</b><small>CSV · report.csv</small></span><i>✓</i></div>
+          </div>
+        </div>
+        <div class="visual-caption"><span>FIG 01 / A WORKFLOW, NOT A SCRIPT</span><span>DEPENDENCIES FROM REFERENCES</span></div>
+      </div>
+      <div class="hero-grid"></div>
+    </section>
+
+    <section class="ticker" aria-label="Supported workflow features">
+      <div class="ticker-track"><span>HTTP TRANSPORT</span><b>✳</b><span>DEPENDENCY GRAPH</span><b>✳</b><span>DATA VALIDATION</span><b>✳</b><span>LOCAL HISTORY</span><b>✳</b><span>PLUGINS</span><b>✳</b><span>CSV · JSON · PARQUET</span><b>✳</b><span>HTTP TRANSPORT</span><b>✳</b><span>DEPENDENCY GRAPH</span><b>✳</b><span>DATA VALIDATION</span><b>✳</b><span>LOCAL HISTORY</span><b>✳</b><span>PLUGINS</span><b>✳</b><span>CSV · JSON · PARQUET</span><b>✳</b></div>
+    </section>
+
+    <section class="section container intro" id="capabilities">
+      <div class="section-kicker">01 / CAPABILITIES</div>
+      <div class="section-heading"><h2>One workflow.<br><span class="muted">The whole pipeline.</span></h2><p>Stop stitching together one-off scripts. sclpl gives the middle ground between a raw API request and a full-blown data platform a clear shape.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large"><div class="feature-index">01 — ORCHESTRATION</div><div class="feature-symbol">⌘</div><h3>Dependencies, not declarations.</h3><p>Reference a step with <code>@step</code> and the runtime knows what must finish first. Independent work can run together.</p><div class="mini-flow"><span>fetch</span><i>→</i><span>validate</span><i>→</i><span>export</span></div></article>
+        <article class="feature-card"><div class="feature-index">02 — DATA</div><div class="feature-symbol">▦</div><h3>From payload to dataset.</h3><p>Flatten nested JSON, join sources, group records and export analyst-ready tables.</p><div class="format-row"><span>CSV</span><span>JSON</span><span>NDJSON</span><span>PARQUET</span><span>XLSX</span></div></article>
+        <article class="feature-card"><div class="feature-index">03 — RESILIENCE</div><div class="feature-symbol">⌁</div><h3>Built for messy runs.</h3><p>Retries, caching, pagination, memory-aware spilling and concurrency control help large jobs degrade deliberately.</p><div class="metric-note"><b>FAIL LOUDLY</b><span>Data assertions have their own exit code.</span></div></article>
+        <article class="feature-card"><div class="feature-index">04 — EXTENSIBILITY</div><div class="feature-symbol">⧉</div><h3>Python when you need it.</h3><p>Use ordinary Python scripts, typed functions or plugins through the public extension API.</p><a class="text-link" href="https://github.com/sm408/sclpl-api/tree/main/docs">Explore extension docs ↗</a></article>
+        <article class="feature-card feature-wide"><div class="feature-index">05 — LOCAL OPERATIONS</div><div class="feature-symbol">◉</div><h3>Your workflow. Your machine. Your history.</h3><p>Local run history, logs, cache state and diffs make executions inspectable after the fact. Credentials use secure storage backends and fail closed when safe storage is unavailable.</p><div class="local-tags"><span>SQLITE HISTORY</span><span>NDJSON LOGS</span><span>OS KEYRING</span><span>ENCRYPTED SECRETS</span></div></article>
+      </div>
+    </section>
+
+    <section class="section process-section" id="how">
+      <div class="container">
+        <div class="section-kicker">02 / HOW IT WORKS</div>
+        <div class="section-heading"><h2>Write the intent.<br><span class="muted">Let the runtime connect it.</span></h2><p>A workflow file is the source of truth. The engine validates it, infers the graph, schedules ready steps and writes the result where you asked.</p></div>
+        <div class="process-layout">
+          <div class="process-steps">
+            <div class="process-step active"><span class="step-no">01</span><div><h3>Describe</h3><p>Write a compact <code>.sclpll</code> workflow or generate JSON programmatically.</p></div><span class="step-mark">↘</span></div>
+            <div class="process-step"><span class="step-no">02</span><div><h3>Compile</h3><p>Validate inputs and compile references into a dependency graph.</p></div><span class="step-mark">↘</span></div>
+            <div class="process-step"><span class="step-no">03</span><div><h3>Execute</h3><p>Schedule ready steps across HTTP, Python and plugin functions.</p></div><span class="step-mark">↘</span></div>
+            <div class="process-step"><span class="step-no">04</span><div><h3>Publish</h3><p>Validate and export typed results. Preserve run history and logs locally.</p></div><span class="step-mark">✓</span></div>
+          </div>
+          <div class="architecture-card">
+            <div class="architecture-head"><span>RUNTIME / DATA FLOW</span><span>LOCAL PROCESS</span></div>
+            <div class="arch-box source-box"><span class="arch-icon">▤</span><div><b>Workflow source</b><small>SCLPLL / JSON</small></div><span class="arch-tag">INPUT</span></div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-box compile-box"><span class="arch-icon">⌘</span><div><b>Validate + compile</b><small>Typed values · reference DAG</small></div><span class="arch-tag">PLAN</span></div>
+            <div class="arch-arrow">↓</div>
+            <div class="execution-grid">
+              <div><b>HTTP</b><small>httpx transport</small></div><div><b>Python</b><small>typed functions</small></div><div><b>Plugins</b><small>public extension API</small></div>
+            </div>
+            <div class="arch-arrow">↓</div>
+            <div class="arch-box output-box"><span class="arch-icon">▦</span><div><b>Typed outputs</b><small>CSV · JSON · Parquet · Excel · SQLite</small></div><span class="arch-tag">RESULT</span></div>
+            <div class="arch-foot"><span></span> CACHE · MEMORY GOVERNOR · RUN HISTORY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container examples" id="examples">
+      <div class="section-kicker">03 / IN PRACTICE</div>
+      <div class="section-heading"><h2>Less glue code.<br><span class="muted">More signal.</span></h2><p>Start with one API. Add the checks and transformations your data actually needs.</p></div>
+      <div class="example-grid">
+        <article class="example-card">
+          <div class="example-top"><span>EXAMPLE 01</span><span class="example-type">PAGINATION → CSV</span></div>
+          <h3>Pull every page.</h3><p>Paginate an API until its cursor is exhausted, then write one clean dataset.</p>
+          <pre><code><span class="syntax-purple">@step</span> fetch
+  <span class="syntax-blue">get</span> {{base}}/orders
+  <span class="syntax-blue">paginate</span> cursor
+
+<span class="syntax-purple">@step</span> report -&gt; output
+  <span class="syntax-blue">save_csv</span> <span class="syntax-orange">@fetch.body</span></code></pre>
+          <a class="text-link" href="https://github.com/sm408/sclpl-api/blob/main/examples/playbook-01.sclpll">Open example ↗</a>
+        </article>
+        <article class="example-card">
+          <div class="example-top"><span>EXAMPLE 02</span><span class="example-type">API + LOCAL DATA</span></div>
+          <h3>Join two sources.</h3><p>Bring API records together with a local SQLite dataset without writing a bespoke pipeline.</p>
+          <pre><code><span class="syntax-purple">@step</span> remote
+  <span class="syntax-blue">get</span> {{base}}/customers
+
+<span class="syntax-purple">@step</span> merged
+  <span class="syntax-blue">join</span> <span class="syntax-orange">@remote.body</span>
+       <span class="syntax-orange">@local.records</span></code></pre>
+          <a class="text-link" href="https://github.com/sm408/sclpl-api/blob/main/examples/playbook-02.sclpll">Open example ↗</a>
+        </article>
+        <article class="example-card">
+          <div class="example-top"><span>EXAMPLE 03</span><span class="example-type">QUALITY GATE</span></div>
+          <h3>Trust the output.</h3><p>Make data quality part of the run. A failed assertion is explicit, not a quiet bad export.</p>
+          <pre><code><span class="syntax-purple">@step</span> checked
+  <span class="syntax-blue">assert_rowcount</span>
+    <span class="syntax-orange">@fetch.body.data</span>
+    <span class="syntax-yellow">min=1</span></code></pre>
+          <a class="text-link" href="https://github.com/sm408/sclpl-api/tree/main/examples/journeys">Explore journeys ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="install-section" id="install">
+      <div class="container install-layout">
+        <div><div class="section-kicker">04 / GET STARTED</div><h2>Make your next<br><em>API job</em> a workflow.</h2><p>Install the package, run the environment check and build from a working example.</p><div class="install-links"><a href="https://github.com/sm408/sclpl-api/blob/main/README.md">Full installation guide ↗</a><a href="https://github.com/sm408/sclpl-extras">Editor tooling & extras ↗</a></div></div>
+        <div class="terminal">
+          <div class="terminal-head"><div class="window-dots"><i></i><i></i><i></i></div><span>TERMINAL</span><button class="copy-command" aria-label="Copy install command">COPY ↗</button></div>
+          <div class="terminal-body">
+            <div><span class="prompt">$</span> pip install https://github.com/sm408/sclpl-api/releases/download/v1.0.2/sclpl-1.0.2-py3-none-any.whl</div>
+            <div class="terminal-muted"># Check your local environment</div>
+            <div><span class="prompt">$</span> sclpl doctor</div>
+            <div class="terminal-muted"># Validate a workflow before running it</div>
+            <div><span class="prompt">$</span> sclpl validate orders.sclpll</div>
+            <div class="terminal-muted"># Execute and export</div>
+            <div><span class="prompt">$</span> sclpl run orders.sclpll out.csv</div>
+          </div>
+          <div class="terminal-foot"><span><i></i> COMMANDS RUN LOCALLY</span><span>PYTHON 3.11 / 3.13</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta container">
+      <div class="cta-mark">s/</div><div><div class="section-kicker">THE WORKFLOW IS THE PRODUCT</div><h2>Make the pipeline<br><span class="muted">read like the plan.</span></h2></div><a class="button button-primary" href="https://github.com/sm408/sclpl-api">Explore the repository ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">s/</span><span>sclpl<span class="brand-dot">.</span></span></a><span>Programmable API workflows. Run locally.</span><div><a href="https://github.com/sm408/sclpl-api">GitHub ↗</a><a href="https://github.com/sm408/sclpl-api/tree/main/docs">Documentation ↗</a><a href="https://github.com/sm408/sclpl-api/blob/main/LICENSE">MIT License</a></div><span class="copyright">© <span id="year"></span> sclpl</span></div>
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>
